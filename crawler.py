@@ -1,7 +1,7 @@
 import requests
 from bs4 import BeautifulSoup
 
-start_url = "https://info.cern.ch/hypertext/WWW/TheProject.html"
+start_url = "http://info.cern.ch/hypertext/WWW/TheProject.html"
 
 r = requests.get(start_url,headers={"User-Agent": "AIWebPageCheck/1.0"},timeout=15,)
 print("Status:", r.status_code)
@@ -15,6 +15,6 @@ if "text/html" in content_type:
 
     for link in soup.select("a[href]"): #  # Alle Links auf der Seite (wie in 03_crwl.py)
         print("Link:", link["href"])
-        
+
 else:
     print("Kein HTML Inhalt, Content-Type:", content_type)
