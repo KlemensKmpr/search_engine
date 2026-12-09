@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Meine Suchmaschine</title>
+    </head>
+    <body>
+        <h1>Suchmaschine</h1>
+        <p>Suchbegriff: {{query}}</p>
+        <ul>
+            {% for hit in hits %}
+                <li><a href="{{ hit.url }}">{{ hit.title }}</a></li>
+            {% endfor %}
+        </ul>
+        <a href="/">Neue Suche</a>
+    </body>
+</html>
