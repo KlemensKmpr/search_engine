@@ -5,14 +5,24 @@
     </head>
     <body>
         <h1>Suchmaschine</h1>
-        <p>Suchbegriff: {{query}}</p>
-        <ul>
-            {% for hit in hits %}
-                <li><a href="{{ hit.url }}">{{ hit.title }}</a>
-                <p>{{ hit.teaser | safe }}</p>
-                </li>
-            {% endfor %}
-        </ul>
+         <form action='search' method='get'>
+            <input name='q' type='text' value="{{ query }}">
+            <input type='submit' value='Suchen'>
+        </form>
+        <p>{{ hits | length }} Treffer für „{{ query }}“</p>
+
+        {% if hits %}
+            <ul>
+                {% for hit in hits %}
+                    <li>
+                    <a href="{{ hit.url }}">{{ hit.title }}</a>
+                    <p>{{ hit.teaser | safe }}</p>
+                 </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Leider nichts gefunden. Versuch es mit einem anderen Suchbegriff.</p>
+        {% endif %}
         <a href="/">Neue Suche</a>
     </body>
 </html>
