@@ -1,6 +1,6 @@
 from flask import Flask, request, render_template
 from whoosh import index 
-from whoosh.qparser import QueryParser
+from whoosh.qparser import MultifieldParser
 
 app = Flask(__name__)
 
@@ -19,8 +19,9 @@ def search():
     if q != "":
         ix = index.open_dir("indexdir") # Index öffnen
         with ix.searcher() as searcher:
-            query = QueryParser("content", ix.schema).parse(q) # Suchbegriff in ein Query umwandeln
-            results = searcher.search(query) # Suche durchführen
+            # Suchmaschinen Extra 
+            query = MultifieldParser(["title", "content"], ix.schema, fieldboosts={"title": 2.0}).parse(q)  # Titel und Text durchsuchen, Titel zählt doppelt / fieldboosts wurde mir durch claude empfohlen
+            results = searcher.search(query, limit = None) # Suche durchführen und es werden wirklich alle Ergebnisse angezeigt
             for r in results:
                 hits.append({"url": r["url"], "title": r["title"], "teaser": r.highlights("content")})
     return render_template("results.html", query=q, hits=hits) # Suchbegriff und Ergebnisse an die results.html übergeben
