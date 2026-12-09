@@ -22,7 +22,7 @@ def search():
             query = QueryParser("content", ix.schema).parse(q) # Suchbegriff in ein Query umwandeln
             results = searcher.search(query) # Suche durchführen
             for r in results:
-                hits.append({"url": r['url'], "title": r['title']})
+                hits.append({"url": r["url"], "title": r["title"], "teaser": r.highlights("content")})
     return render_template("results.html", query=q, hits=hits) # Suchbegriff und Ergebnisse an die results.html übergeben
 
 

@@ -8,7 +8,9 @@
         <p>Suchbegriff: {{query}}</p>
         <ul>
             {% for hit in hits %}
-                <li><a href="{{ hit.url }}">{{ hit.title }}</a></li>
+                <li><a href="{{ hit.url }}">{{ hit.title }}</a>
+                <p>{{ hit.teaser | safe }}</p>
+                </li>
             {% endfor %}
         </ul>
         <a href="/">Neue Suche</a>
