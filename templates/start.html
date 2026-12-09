@@ -1,17 +1,22 @@
+<!-- Startseite der Suchmaschine mit dem Suchformular -->
+<!-- Aufbau angelehnt an start.html aus den Vorlesungsbeispielen -->
 <!DOCTYPE html>
 <html>
     <head>
         <title>Meine Suchmaschine</title>
     <style>
+        /* Style für die Schrift und Hintergrund und Inhalt in der Mitte */
         body {
           font-family: Arial, sans-serif;
                 background-color: #f0f0f0;
                 max-width: 800px;
                 margin: 40px auto;
             }
+            /* Farbe der Überschrift */
             h1 {
                 color: #333;
             }
+            /* Suchfeld und Button etwas größer */
             input {
                 padding: 8px;
                 font-size: 16px;
@@ -20,6 +25,8 @@
     </head>
     <body>
         <h1>Meine Suchmaschine</h1>
+        
+        <!-- Formular schickt den Suchbegriff als q an /search -->
         <form action='search' method='get'>
             <input name='q' type='text'>
             <input type='submit' value='Suchen'>

@@ -1,29 +1,37 @@
 <!DOCTYPE html>
+<!-- Ergebnisseite der Suchmaschine: zeigt die Treffer zum Suchbegriff -->
+<!-- Aufbau angelehnt an reversed.html aus den Vorlesungsbeispielen -->
 <html>
     <head>
         <title>Meine Suchmaschine</title>
     <style>
+        /* Style für die Schrift und Hintergrund und Inhalt in der Mitte */
         body {
             font-family: Arial, sans-serif;
                 background-color: #f0f0f0;
                 max-width: 800px;
                 margin: 40px auto;
             }
+            /* Farbe der Überschrift */
             h1 {
                 color: #333;
             }
+            /* Suchfeld und Button etwas größer */
             input {
                 padding: 8px;
                 font-size: 16px;
+             /* Links ohne Unterstrich */
             }
             a {
                 color: #1a0dab;
                 text-decoration: none;
             }
+            /* Treffer ohne Punkte und mit Abstand */
             li {
                 list-style: none;
                 margin-bottom: 20px;
             }
+            /* Suchwort im Textausschnitt gelb markieren */
             .match {
                 background-color: yellow;
             }
@@ -35,6 +43,7 @@
             <input name='q' type='text' value="{{ query }}">
             <input type='submit' value='Suchen'>
         </form>
+        <!-- Anzahl der Treffer -->
         <p>{{ hits | length }} Treffer für „{{ query }}“</p>
 
         {% if hits %}
