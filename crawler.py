@@ -1,6 +1,11 @@
+import os 
 import requests
 from bs4 import BeautifulSoup
 from urllib.parse import urldefrag, urljoin
+
+from whoosh.index import create_in
+from whoosh.fields import *
+
 
 # Anlegen von Variablen 
 start_url = "http://info.cern.ch/hypertext/WWW/TheProject.html"
@@ -8,7 +13,15 @@ root = "http://info.cern.ch/"
 agenda = [start_url]
 visited = []
 max_pages = 100 # Maximale Anzahl der Seiten sonst würde es zu lange laufen
-index = {} # leeres Dictionary 
+
+# whoosh Index erstellen
+schema = Schema(url=ID(stored=True), title=TEXT(stored=True), content=TEXT(stored=True))
+
+os.makedirs("indexdir", exist_ok=True)  # Ordner anlegen, falls er fehlt
+ix = create_in("indexdir", schema)      # neuen Index in diesem Ordner erstellen
+writer = ix.writer()                    # mit dem wir Seiten hinzufügen
+
+
 
 while agenda and len(visited) < max_pages: # Die Schleife ist angelehnt an 03_crwl.py
     url = agenda.pop()
@@ -35,19 +48,14 @@ while agenda and len(visited) < max_pages: # Die Schleife ist angelehnt an 03_cr
     # Seite auslesen und die Titel aussgeben
     soup = BeautifulSoup(r.content, "html.parser")
     if soup.title is None:
-        print("Kein Titel auf der Seite:", url)
+        title = "kein Titel" 
     else:
-        print("Titel:", soup.title.string)
+        title = soup.title.string
+    print("Title:", title)
 
-    text = soup.get_text().lower() # ganzer Text der Seite in Kleinbuchstaben
-    words = text.split() # Text in einzelne Wörter aufteilen
-
-    for word in words: 
-        word = word.strip(".,!?;:\"'()[]{}<>") # Satzzeichen entfernen sonst wäre "the office." and "the office" zwei verschiedene Wörter
-        if word not in index:
-            index[word] = [url] 
-        elif url not in index[word]:
-            index[word].append(url)
+    text = soup.get_text() 
+    writer.add_document(url=url, title=title, content=text) # Seite in den Index schreiben
+    
 
     # Alle Links durchgehen
     for link in soup.select("a[href]"):
@@ -61,24 +69,5 @@ while agenda and len(visited) < max_pages: # Die Schleife ist angelehnt an 03_cr
             print("Found ", target)
 
 
-# Funktion für die Suche nach einem Wort in dem Index 
-def search(words): 
-    words = [word.lower() for word in words] # alle Suchwörter klein machen
-    
-    for word in words: 
-        if word not in index: 
-            return []
-
-    result = index[words[0]] # Start mit der ersten Wortliste    
-
-    for word in words: 
-        new_result = []
-        for page in result: 
-            if page in index[word]: 
-                new_result.append(page)
-        result = new_result
-    return result
-
-print(search(["web"]))
-print(search(["web", "server"]))
-print(search(["gibtsnicht"]))
+writer.commit() 
+print("Fertig,", len(visited), "Seiten gecrawlt")
